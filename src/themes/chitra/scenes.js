@@ -88,7 +88,7 @@ export function jantiScene() {
   let proc, host, cast = [], off = 0, dist = 0, k = 0, p = 0, father;
   const START = 380, END = 1120;
   return {
-    id: 'janti', art, vbm: { x: 0, y: 330, w: 760, h: 670, fit: 'h', follow: true },
+    id: 'janti', art, vbm: { x: 0, y: 140, w: 760, h: 860, fit: 'h', follow: true },
     mount(svg) {
       proc = svg.querySelector('.proc');
       host = svg.querySelector('.host');
@@ -110,11 +110,15 @@ export function jantiScene() {
       off = START;
     },
     update(v) { p = v; },
-    /** Phone camera: ride with the front of the procession, then settle on the welcome at the door. */
+    /** Phone camera: the band leads, then the groom under the parasol walks through, then the band reaches the
+     *  door where the bride's parents wait (front musicians and the hosts in one frame). */
     cam(v, w) {
       const front = lerp(START, END, v);
-      const ride = front - w * 0.36;
-      return lerp(ride, 1600 - w / 2, io(seg(v, 0.78, 1)));
+      const band = front - w * 0.38;
+      const groom = front - 640;
+      const door = Math.min(1600 - w / 2, 1250);
+      const c = lerp(band, groom, io(seg(v, 0.28, 0.5)));
+      return lerp(c, door, io(seg(v, 0.68, 1)));
     },
     tick(t, dt) {
       const target = lerp(START, END, p);

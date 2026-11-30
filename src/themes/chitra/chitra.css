@@ -30,7 +30,7 @@ body.theme-chitra, .mx-part.theme-chitra {
   --f-names: 'Rozha One', Georgia, serif;
   --f-names-style: normal;
   --f-deva: 'Mukta', sans-serif;
-  --f-deva-display: 'Rozha One', serif;
+  --f-deva-display: 'Yatra One', 'Mukta', serif;
   --f-body: 'Mukta', 'Segoe UI', sans-serif;
   --eyebrow-track: 0.22em;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -298,3 +298,9 @@ html:has(body.theme-chitra) { background: #2a1e16; }
 @media (prefers-reduced-motion: reduce) {
   .theme-chitra .flame__in:where(:not(.mx-part:not(.theme-chitra) *)), .theme-chitra .tongue:where(:not(.mx-part:not(.theme-chitra) *)), .theme-chitra .havan__glow:where(:not(.mx-part:not(.theme-chitra) *)), .theme-chitra .bulb:where(:not(.mx-part:not(.theme-chitra) *)) { animation: none !important; }
 }
+
+/* Nepali headings: Yatra One (hand-painted Devanagari, clear at every size) wherever the English uses Rozha One */
+.theme-chitra :is(.cover__names, .title__names, .cap__title, .cap__n, .cap__count, .days__kicker, .day__title, .card__title, .card__fam dd, .card__mantra, .page__folio, .ce-title, .ce-close__names, .ce-count__n, .ce-count__date, .ce-kin dd) .l-ne,
+.theme-chitra .page__folio .l-ne { font-family: 'Yatra One', 'Mukta', serif !important; font-weight: 400; letter-spacing: 0; }
+.theme-chitra .cap__title .l-ne { line-height: 1.35; }
+.theme-chitra .ce-kin dd .l-ne { font-size: 21px; line-height: 1.55; }

@@ -235,10 +235,23 @@ const countCell = (u, label) => `<li class="mg-count__cell"><b class="mg-count__
 // The two family blocks; the first-named person's side comes first (the kalash stays between them).
 // The inviting family (config.relatives): relation above, names below, like a printed card
 const kin = Array.isArray(config.relatives) ? config.relatives.filter((r) => r?.names?.en || r?.names?.ne) : [];
-const kinList = kin.length ? `<div class="rj-kin mg-rise">
-          <p class="mg-kicker">${bi({ en: "With love and blessings from", ne: "दर्शनाभिलाषी" })}</p>
-          <dl class="rj-kin__list">${kin.map((r) => `<div class="rj-kin__row"><dt>${bi(r.relation)}</dt><dd>${bi(r.names)}</dd></div>`).join("")}</dl>
-        </div>` : "";
+// Printed-card foot ("दर्शनाभिलाषी"): one-person relations pair up side by side (grandfather | grandmother,
+// father | mother); a relation with several people lists them side by side on its own row.
+const namesOf = (r) => {
+  const en = String(r.names?.en || "").split(/s*,s*/).filter(Boolean), ne = String(r.names?.ne || "").split(/s*,s*/).filter(Boolean);
+  return Array.from({ length: Math.max(en.length, ne.length) }, (_, i) => ({ en: en[i] || ne[i] || "", ne: ne[i] || en[i] || "" }));
+};
+const kinRows = [];
+for (const r of kin) {
+  const one = namesOf(r).length === 1;
+  const last = kinRows[kinRows.length - 1];
+  if (one && last?.pair && last.items.length === 1) last.items.push(r); else kinRows.push({ pair: one, items: [r] });
+}
+const kinCell = (r) => `<div class="rj-kin__cell"><dt>${bi(r.relation)}</dt><dd>${namesOf(r).map((n) => `<span>${bi(n)}</span>`).join("")}</dd></div>`;
+const kinList = kin.length ? `<div class="rj-kin">
+        <p class="rj-kin__head">${bi({ en: "With love and blessings from", ne: "दर्शनाभिलाषी" })}</p>
+        <dl class="rj-kin__list">${kinRows.map((row) => `<div class="rj-kin__row${row.items.length > 1 ? " rj-kin__row--pair" : ""}">${row.items.map(kinCell).join("")}</div>`).join("")}</dl>
+      </div>` : "";
 
 const famBride = `<div class="mg-fam__side">
     ${brideGroom ? plainFrame(bridePh, c.bride.name.en, '(max-width: 700px) 60vw, 240px', 'mg-fam__pic') : ''}
@@ -358,7 +371,6 @@ main.innerHTML = `
           </div>
           ${fam2}
         </div>
-        ${kinList}
       </div>
     </div>
   </section>
@@ -451,6 +463,7 @@ main.innerHTML = `
         <div><dt>${bi(w2('info.venue', 'Place'))}</dt><dd>${bi(config.city)}</dd></div>
       </dl>
       <p class="mg-modal__sign">${bi(config.invitation?.signoff || '')}<br /><b>${bi(config.hosts)}</b></p>
+      ${kinList}
     </div>
   </div>
 

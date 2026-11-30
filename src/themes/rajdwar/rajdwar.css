@@ -598,16 +598,18 @@ body:not(.is-opening):not(.is-open) .mg-fall {
   .mg-fall { display: none; }
 }
 
-/* The inviting family (main.js kinList): relation over names, two columns on wide screens, one on phones */
-.rj-kin { margin: clamp(34px, 5vh, 56px) auto 0; max-width: 760px; padding-top: clamp(26px, 4vh, 40px); border-top: 1px solid rgba(244, 216, 150, 0.35); text-align: center; }
-.rj-kin .mg-kicker { margin-bottom: 18px; color: #F4D896; opacity: 1; }
-.rj-kin__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; margin: 0; }
-.rj-kin__row { margin: 0; }
-.rj-kin__row dt { font: 600 12.5px/1.5 var(--f-body); letter-spacing: 0.2em; text-transform: uppercase; color: #F4D896; }
-.rj-kin__row dt .l-ne { font: 500 16px/1.6 var(--f-deva); letter-spacing: 0; text-transform: none; }
-.rj-kin__row dd { margin: 4px 0 0; font: 400 19px/1.55 var(--f-body); color: #FFF1CC; text-wrap: balance; }
-.rj-kin__row dd .l-ne { font: 400 19px/1.75 var(--f-deva); }
-@media (max-width: 700px) {
-  .rj-kin__list { grid-template-columns: 1fr; gap: 14px; }
-  .rj-kin__row dd { font-size: 18px; }
-}
+/* The inviting family, at the foot of the invitation card (main.js kinList): pairs and groups side by side */
+.rj-kin { margin: 26px auto 0; max-width: 520px; padding-top: 22px; border-top: 1px solid rgba(138, 90, 20, 0.4); }
+.rj-kin__head { margin: 0 0 14px; font: 400 26px/1.3 var(--f-cal); color: var(--mg-red); }
+.rj-kin__head .l-en { font: 600 12.5px/1.5 var(--f-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--mg-gold-dk); }
+.rj-kin__list { margin: 0; display: grid; gap: 0; }
+.rj-kin__row { display: grid; grid-template-columns: 1fr; padding: 12px 0; border-top: 1px dashed rgba(138, 90, 20, 0.32); }
+.rj-kin__row:first-child { border-top: 0; }
+.rj-kin__row--pair { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.rj-kin__row--pair .rj-kin__cell + .rj-kin__cell { border-left: 1px solid rgba(138, 90, 20, 0.28); }
+.rj-kin__cell dt { font: 600 12px/1.5 var(--f-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mg-gold-dk); }
+.rj-kin__cell dt .l-ne { font: 500 15.5px/1.6 var(--f-deva); letter-spacing: 0; text-transform: none; }
+.rj-kin__cell dd { margin: 4px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; font: 400 18px/1.5 var(--f-body); color: var(--mg-maroon); }
+.rj-kin__cell dd .l-ne { font: 500 18px/1.7 var(--f-deva); }
+.rj-kin__cell dd span { white-space: nowrap; }
+@media (max-width: 380px) { .rj-kin__cell dd { gap: 2px 12px; font-size: 17px; } .rj-kin__cell dd .l-ne { font-size: 17px; } }

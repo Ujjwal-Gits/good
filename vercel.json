@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/rajdwar/:slug", "destination": "/rajdwar.html" },
+    { "source": "/chitra/:slug", "destination": "/chitra.html" }
+  ]
+}
